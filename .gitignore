@@ -1,0 +1,43 @@
+# Executable files
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Libraries
+*.a
+*.lib
+
+# Object files
+*.o
+*.obj
+*.obj.d
+
+# CMake build directories
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Debug files
+*.pdb
+*.ilk
+
+# Runtime logs
+*.log
+
+# VS Code local configuration
+.vscode/
+
+# Python (N6 evaluation scripts)
+.venv/
+__pycache__/
+*.pyc
+
+# Raw datasets (do not commit third-party data)
+data/*
+!data/README.md
