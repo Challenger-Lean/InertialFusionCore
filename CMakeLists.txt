@@ -1,16 +1,134 @@
 cmake_minimum_required(VERSION 3.16)
-project(InertialFusionCore LANGUAGES CXX)
+
+project(InertialFusionCore
+    VERSION 0.1.0
+    LANGUAGES CXX
+)
+
+# ========================================
+# C++ Standard
+# ========================================
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# ========================================
+# Dependencies
+# ========================================
+
 find_package(Eigen3 REQUIRED NO_MODULE)
 
-enable_testing()
+# ========================================
+# Core Library
+# ========================================
 
-add_executable(test_env_rotation tests/test_env_rotation.cpp)
-target_include_directories(test_env_rotation PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(test_env_rotation PRIVATE Eigen3::Eigen)
+add_library(inertial_fusion_core STATIC
+    src/math/Rotation.cpp
+    include/inertial_fusion/math/Rotation.h
+)
 
-add_test(NAME env_rotation_z90 COMMAND test_env_rotation)
+target_include_directories(inertial_fusion_core
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(inertial_fusion_core
+    PUBLIC
+        Eigen3::Eigen
+)
+
+target_compile_options(inertial_fusion_core
+    PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+)
+
+# ========================================
+# Testing
+# ========================================
+
+include(CTest)
+
+if(BUILD_TESTING)
+
+    # ====================================
+    # Test Framework
+    # ====================================
+
+    add_library(test_framework STATIC
+        tests/framework/TestRunner.cpp
+        tests/framework/TestRunner.h
+    )
+
+    target_include_directories(test_framework
+        PUBLIC
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests
+    )
+
+    target_link_libraries(test_framework
+        PUBLIC
+            Eigen3::Eigen
+    )
+
+    target_compile_options(test_framework
+        PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+    )
+
+    # ====================================
+    # Environment Rotation Test
+    # ====================================
+
+    add_executable(test_env_rotation
+        tests/test_env_rotation.cpp
+    )
+
+    target_link_libraries(test_env_rotation
+        PRIVATE
+            inertial_fusion_core
+    )
+
+    add_test(
+        NAME test_env_rotation
+        COMMAND test_env_rotation
+    )
+    # Test Framework Self-Test
+    add_executable(test_framework_self
+        tests/test_framework.cpp
+    )
+
+    target_link_libraries(test_framework_self
+        PRIVATE
+            test_framework
+    )
+
+    add_test(
+        NAME test_framework_self
+        COMMAND test_framework_self
+    )
+    # ====================================
+    # Rotation Test
+    # ====================================
+
+    add_executable(test_rotation
+        tests/test_rotation.cpp
+    )
+
+    target_link_libraries(test_rotation
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_rotation
+        COMMAND test_rotation
+    )
+
+endif()
