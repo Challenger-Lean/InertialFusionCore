@@ -30,7 +30,9 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/math/Rotation.h
     src/math/Quaternion.cpp
     include/inertial_fusion/math/Quaternion.h
-)
+    src/math/SO3.cpp
+    include/inertial_fusion/math/SO3.h
+    )
 
 target_include_directories(inertial_fusion_core
     PUBLIC
@@ -150,5 +152,24 @@ if(BUILD_TESTING)
     add_test(
         NAME test_quaternion
         COMMAND test_quaternion
+    )
+
+    # ====================================
+    # SO3 Test
+    # ====================================
+
+    add_executable(test_so3
+        tests/test_so3.cpp
+    )
+
+    target_link_libraries(test_so3
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_so3
+        COMMAND test_so3
     )
 endif()

@@ -515,3 +515,89 @@ $$
 $$
 
 默认容差为 $10^{-12}$。
+
+## 8. SO(3) 与旋转向量约定
+
+### 8.1 旋转向量
+
+旋转向量定义为
+
+$$
+\boldsymbol\phi=\theta\mathbf n
+$$
+
+其中，旋转角度采用弧度制，旋转方向遵循右手定则。
+
+旋转向量的模长表示旋转角度，非零旋转向量的方向表示旋转轴。
+
+### 8.2 反对称矩阵
+
+统一使用 skew() 构造反对称矩阵。
+
+$$
+[\mathbf a]_\times=
+\begin{bmatrix}
+0&-a_z&a_y\\
+a_z&0&-a_x\\
+-a_y&a_x&0
+\end{bmatrix}
+$$
+
+满足
+
+$$
+[\mathbf a]_\times\mathbf b
+=\mathbf a\times\mathbf b
+$$
+
+### 8.3 指数映射
+
+统一使用 expSO3() 将旋转向量转换为旋转矩阵。
+
+$$
+\mathbf R=\exp([\boldsymbol\phi]_\times)
+$$
+
+采用 Rodrigues 公式计算。
+
+当旋转角度小于 1e-4 rad 时，使用泰勒展开计算相关系数。
+
+零旋转向量对应单位旋转矩阵。
+
+### 8.4 旋转向量与四元数
+
+统一使用 rotationVectorToQuaternion() 将旋转向量转换为单位四元数。
+
+$$
+q=
+\left(
+\cos\frac{\theta}{2},
+\frac{\sin(\theta/2)}{\theta}\boldsymbol\phi
+\right)
+$$
+
+小角度处理阈值为 1e-4 rad。
+
+零旋转向量对应单位旋转四元数。
+
+### 8.5 IMU 旋转增量
+
+角速度单位为 rad/s，角增量单位为 rad。
+
+忽略导航系自身转动，且采样间隔内机体系角速度恒定时，经过零偏补偿的角速度对应的旋转增量为
+
+$$
+\boldsymbol\phi=\boldsymbol\omega^b\Delta t
+$$
+
+若输入已经是角增量，则不得再次乘以采样间隔。
+
+机体系旋转增量统一采用右乘更新。
+
+$$
+\mathbf R_{k+1}=\mathbf R_k\exp([\boldsymbol\phi]_\times)
+$$
+
+$$
+q_{k+1}=q_k\otimes\Delta q^b
+$$
