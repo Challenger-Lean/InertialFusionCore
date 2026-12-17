@@ -1,6 +1,5 @@
 #include "inertial_fusion/math/Rotation.h"
 #include "framework/TestRunner.h"
-
 #include <cmath>
 #include <limits>
 #include <string>

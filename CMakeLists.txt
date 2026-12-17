@@ -28,6 +28,8 @@ find_package(Eigen3 REQUIRED NO_MODULE)
 add_library(inertial_fusion_core STATIC
     src/math/Rotation.cpp
     include/inertial_fusion/math/Rotation.h
+    src/math/Quaternion.cpp
+    include/inertial_fusion/math/Quaternion.h
 )
 
 target_include_directories(inertial_fusion_core
@@ -131,4 +133,22 @@ if(BUILD_TESTING)
         COMMAND test_rotation
     )
 
+    # ====================================
+    # Quaternion Test
+    # ====================================
+
+    add_executable(test_quaternion
+        tests/test_quaternion.cpp
+    )
+
+    target_link_libraries(test_quaternion
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_quaternion
+        COMMAND test_quaternion
+    )
 endif()

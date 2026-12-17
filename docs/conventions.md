@@ -443,6 +443,75 @@ $$
 
 禁止对同一测量数据重复执行增量与平均值之间的转换。
 
-## 7. Quaternion Convention（四元数约定）
+## 7. 四元数约定
 
-待 N0.4 阶段补充。
+### 7.1 表达形式
+
+项目采用 Hamilton 四元数，实部在前。
+
+$$
+q=(w,x,y,z)=(w,\mathbf u)
+$$
+
+姿态四元数必须满足单位模长约束。
+
+$$
+\|q\|=1
+$$
+
+### 7.2 姿态方向
+
+姿态四元数采用 $q_b^n$，表示从机体系 RFU 到导航系 ENU 的旋转。
+
+$$
+(0,\mathbf v^n)
+=q_b^n\otimes(0,\mathbf v^b)\otimes(q_b^n)^*
+$$
+
+对应的旋转矩阵表达为
+
+$$
+\mathbf v^n=\mathbf R_b^n\mathbf v^b
+$$
+
+### 7.3 姿态更新
+
+机体系表达的旋转增量采用右乘。
+
+$$
+q_{b,k+1}^n=q_{b,k}^n\otimes\Delta q^b
+$$
+
+导航系表达的旋转增量采用左乘。
+
+$$
+q_{b,k+1}^n=\Delta q^n\otimes q_{b,k}^n
+$$
+
+姿态递推后进行归一化，抑制浮点误差累积。
+
+### 7.4 Eigen 使用约定
+
+统一使用 Eigen::Quaterniond。
+
+- 构造函数顺序为 (w, x, y, z)。
+- coeffs() 返回顺序为 (x, y, z, w)。
+- vec() 返回虚部 (x, y, z)。
+- 角度统一采用弧度制。
+
+### 7.5 双覆盖性质
+
+单位四元数 q 和 -q 表示相同的旋转。
+
+$$
+\mathbf R(q)=\mathbf R(-q)
+$$
+
+旋转等价性判断统一使用 isSameRotation()。
+
+$$
+\min(\|q_1-q_2\|_2,\|q_1+q_2\|_2)
+\leq\varepsilon
+$$
+
+默认容差为 $10^{-12}$。
