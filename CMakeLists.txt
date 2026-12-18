@@ -197,4 +197,23 @@ if(BUILD_TESTING)
         NAME test_imu_adapter
         COMMAND test_imu_adapter
     )
+
+    # ====================================
+    # Imu Reader Test
+    # ====================================
+
+    add_executable(test_imu_reader
+        tests/test_imu_reader.cpp
+    )
+
+    target_link_libraries(test_imu_reader
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_imu_reader
+        COMMAND test_imu_reader
+    )
 endif()
