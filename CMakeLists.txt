@@ -38,6 +38,9 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/io/ImuAdapter.h
     src/io/ImuReader.cpp
     include/inertial_fusion/io/ImuReader.h
+    include/inertial_fusion/types/GnssMeasurement.h
+    include/inertial_fusion/io/GnssReader.h
+    src/io/GnssReader.cpp
     )
 
 target_include_directories(inertial_fusion_core
@@ -215,5 +218,24 @@ if(BUILD_TESTING)
     add_test(
         NAME test_imu_reader
         COMMAND test_imu_reader
+    )
+
+    # ====================================
+    # Gnss Reader Test
+    # ====================================
+
+    add_executable(test_gnss_reader
+        tests/test_gnss_reader.cpp
+    )
+
+    target_link_libraries(test_gnss_reader
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_gnss_reader
+        COMMAND test_gnss_reader
     )
 endif()

@@ -108,7 +108,7 @@ namespace inertial_fusion::io
         RawImuRecord& record
 ) const
 {
-    // 将字符转转换为输入流
+    // 将字符串转换为输入流
     std::istringstream iss{line};
 
     // 依次提取数据, 返回是否正确提取
