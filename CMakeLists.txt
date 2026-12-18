@@ -32,6 +32,12 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/math/Quaternion.h
     src/math/SO3.cpp
     include/inertial_fusion/math/SO3.h
+    include/inertial_fusion/io/RawImuRecord.h
+    include/inertial_fusion/types/ImuSample.h
+    src/io/ImuAdapter.cpp
+    include/inertial_fusion/io/ImuAdapter.h
+    src/io/ImuReader.cpp
+    include/inertial_fusion/io/ImuReader.h
     )
 
 target_include_directories(inertial_fusion_core
@@ -171,5 +177,24 @@ if(BUILD_TESTING)
     add_test(
         NAME test_so3
         COMMAND test_so3
+    )
+
+    # ====================================
+    # Imu Adapter Test
+    # ====================================
+
+    add_executable(test_imu_adapter
+        tests/test_imu_adapter.cpp
+    )
+
+    target_link_libraries(test_imu_adapter
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_imu_adapter
+        COMMAND test_imu_adapter
     )
 endif()
