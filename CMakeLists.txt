@@ -41,6 +41,9 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/types/GnssMeasurement.h
     include/inertial_fusion/io/GnssReader.h
     src/io/GnssReader.cpp
+    src/io/ReferenceReader.cpp
+    include/inertial_fusion/io/ReferenceReader.h
+    include/inertial_fusion/types/ReferenceState.h
     )
 
 target_include_directories(inertial_fusion_core
@@ -237,5 +240,24 @@ if(BUILD_TESTING)
     add_test(
         NAME test_gnss_reader
         COMMAND test_gnss_reader
+    )
+
+    # ====================================
+    # Reference Reader Test
+    # ====================================
+
+    add_executable(test_reference_reader
+        tests/test_reference_reader.cpp
+    )
+
+    target_link_libraries(test_reference_reader
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_reference_reader
+        COMMAND test_reference_reader
     )
 endif()
