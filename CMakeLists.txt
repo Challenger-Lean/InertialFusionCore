@@ -44,6 +44,9 @@ add_library(inertial_fusion_core STATIC
     src/io/ReferenceReader.cpp
     include/inertial_fusion/io/ReferenceReader.h
     include/inertial_fusion/types/ReferenceState.h
+    src/imu/ImuModel.cpp
+    include/inertial_fusion/imu/ImuModel.h
+    include/inertial_fusion/types/ImuBias.h
     )
 
 target_include_directories(inertial_fusion_core
@@ -259,5 +262,23 @@ if(BUILD_TESTING)
     add_test(
         NAME test_reference_reader
         COMMAND test_reference_reader
+    )
+    # ====================================
+    # Imu Model Test
+    # ====================================
+
+    add_executable(test_imu_model
+        tests/test_imu_model.cpp
+    )
+
+    target_link_libraries(test_imu_model
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_imu_model
+        COMMAND test_imu_model
     )
 endif()
