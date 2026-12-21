@@ -47,6 +47,8 @@ add_library(inertial_fusion_core STATIC
     src/imu/ImuModel.cpp
     include/inertial_fusion/imu/ImuModel.h
     include/inertial_fusion/types/ImuBias.h
+    src/imu/StaticDetector.cpp
+    include/inertial_fusion/imu/StaticDetector.h
     )
 
 target_include_directories(inertial_fusion_core
@@ -280,5 +282,24 @@ if(BUILD_TESTING)
     add_test(
         NAME test_imu_model
         COMMAND test_imu_model
+    )
+
+    # ====================================
+    # Static Detector Test
+    # ====================================
+
+    add_executable(test_static_detector
+        tests/test_static_detector.cpp
+    )
+
+    target_link_libraries(test_static_detector
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_static_detector
+        COMMAND test_static_detector
     )
 endif()
