@@ -49,6 +49,8 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/types/ImuBias.h
     src/imu/StaticDetector.cpp
     include/inertial_fusion/imu/StaticDetector.h
+    include/inertial_fusion/imu/GyroBiasEstimator.h
+    src/imu/GyroBiasEstimator.cpp
     )
 
 target_include_directories(inertial_fusion_core
@@ -302,4 +304,43 @@ if(BUILD_TESTING)
         NAME test_static_detector
         COMMAND test_static_detector
     )
+
+    # ====================================
+    # Gyro Bias Estimator Test
+    # ====================================
+
+    add_executable(test_gyro_bias_estimator
+        tests/test_gyro_bias_estimator.cpp
+    )
+
+    target_link_libraries(test_gyro_bias_estimator
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_gyro_bias_estimator
+        COMMAND test_gyro_bias_estimator
+    )
+
+    # ====================================
+    # Gyro Bias Replay Test
+    # ====================================
+
+    add_executable(test_gyro_bias_replay
+        tests/test_gyro_bias_replay.cpp
+    )
+
+    target_link_libraries(test_gyro_bias_replay
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+    )
+
+    add_test(
+        NAME test_gyro_bias_replay
+        COMMAND test_gyro_bias_replay
+    )
+
 endif()
