@@ -51,6 +51,8 @@ add_library(inertial_fusion_core STATIC
     include/inertial_fusion/imu/StaticDetector.h
     include/inertial_fusion/imu/GyroBiasEstimator.h
     src/imu/GyroBiasEstimator.cpp
+    src/imu/InitialAttitude.cpp
+    include/inertial_fusion/imu/InitialAttitude.h
     )
 
 target_include_directories(inertial_fusion_core
@@ -343,4 +345,18 @@ if(BUILD_TESTING)
         COMMAND test_gyro_bias_replay
     )
 
+    add_executable(test_initial_attitude
+        tests/test_initial_attitude.cpp
+    )
+
+    target_link_libraries(test_initial_attitude
+        PRIVATE
+            inertial_fusion_core
+            test_framework
+        )
+
+    add_test(
+        NAME test_initial_attitude
+        COMMAND test_initial_attitude
+    )
 endif()
